@@ -26,7 +26,6 @@ public class ReservasiService {
     public ReservasiService(Repository<Reservasi, String> repo) {
         this.repo = repo;
     }
-
     public Reservasi buatReservasi(String kode, Penyewa p, Lapangan l, LocalDate tgl, int jam, int durasi, Pembayaran metode)
             throws JadwalBentrokException, PembayaranGagalException {
         cekSlotBentrok(l, tgl, jam, durasi);
@@ -35,7 +34,6 @@ public class ReservasiService {
         repo.simpan(baru);
         return baru;
     }
-
     private void cekSlotBentrok(Lapangan l, LocalDate tgl, int jam, int durasi) throws JadwalBentrokException {
         SlotWaktu calon = new SlotWaktu(tgl, jam, durasi);
         for (Reservasi r : repo.ambilSemua()) {
@@ -44,7 +42,6 @@ public class ReservasiService {
             }
         }
     }
-
     public List<Reservasi> lihatSemuaReservasi() {
         return repo.ambilSemua();
     }
