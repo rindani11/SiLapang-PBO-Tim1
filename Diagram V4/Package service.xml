@@ -1,0 +1,143 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="24.7.17">
+  <diagram id="silapang-v4-service" name="Service Layer V4">
+    <mxGraphModel dx="1300" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Kelas Utama: ReservasiService -->
+        <mxCell id="cls_service" value="ReservasiService" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="660" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_service_attr" value="- repo : Repository&amp;lt;Reservasi, String&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_service">
+          <mxGeometry y="30" width="660" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_service_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="cls_service">
+          <mxGeometry y="58" width="660" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_service_op" value="+ ReservasiService(repo : Repository&amp;lt;Reservasi, String&amp;gt;)&lt;br&gt;+ buatReservasi(kode : String, p : Penyewa, l : Lapangan, tgl : LocalDate, jam : int, durasi : int, metode : Pembayaran) : Reservasi&lt;br&gt;- cekSlotBentrok(l : Lapangan, tgl : LocalDate, jam : int, durasi : int) : void&lt;br&gt;+ lihatSemuaReservasi() : List&amp;lt;Reservasi&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_service">
+          <mxGeometry y="66" width="660" height="96" as="geometry" />
+        </mxCell>
+
+        <!-- Interface Generic: Repository<T, ID> -->
+        <mxCell id="cls_repo" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Repository&amp;lt;T, ID&amp;gt;&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="850" y="42" width="340" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_repo_attr" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_repo">
+          <mxGeometry y="44" width="340" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_repo_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="cls_repo">
+          <mxGeometry y="64" width="340" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_repo_op" value="+ simpan(entitas : T) : void&lt;br&gt;+ cari(id : ID) : Optional&amp;lt;T&amp;gt;&lt;br&gt;+ ambilSemua() : List&amp;lt;T&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_repo">
+          <mxGeometry y="72" width="340" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- Interface: Pembayaran -->
+        <mxCell id="cls_pembayaran" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Pembayaran&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="30" y="300" width="230" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_pembayaran_attr" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_pembayaran">
+          <mxGeometry y="44" width="230" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_pembayaran_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="cls_pembayaran">
+          <mxGeometry y="64" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_pembayaran_op" value="+ bayar(jumlah : int) : boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_pembayaran">
+          <mxGeometry y="72" width="230" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- Custom Exceptions yang dilempar Service -->
+        <mxCell id="cls_exc_bentrok" value="JadwalBentrokException" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="290" width="440" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_exc_bentrok_attr" value="- kodeLapangan : String&lt;br&gt;- tanggal : LocalDate&lt;br&gt;- jamMulai : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_exc_bentrok">
+          <mxGeometry y="30" width="440" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_exc_bentrok_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="cls_exc_bentrok">
+          <mxGeometry y="86" width="440" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_exc_bentrok_op" value="+ getKodeLapangan() : String&lt;br&gt;+ getTanggal() : LocalDate / + getJamMulai() : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_exc_bentrok">
+          <mxGeometry y="94" width="440" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls_exc_bayar" value="PembayaranGagalException" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="455" width="440" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_exc_bayar_attr" value="- tagihan : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_exc_bayar">
+          <mxGeometry y="30" width="440" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_exc_bayar_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="cls_exc_bayar">
+          <mxGeometry y="56" width="440" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_exc_bayar_op" value="+ getTagihan() : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_exc_bayar">
+          <mxGeometry y="64" width="440" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Entitas Domain: Reservasi -->
+        <mxCell id="cls_res" value="Reservasi" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="830" y="280" width="380" height="302" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_res_attr" value="- kode : String&lt;br&gt;- penyewa : Penyewa&lt;br&gt;- lapangan : Lapangan&lt;br&gt;- slot : SlotWaktu&lt;br&gt;- status : StatusReservasi&lt;br&gt;- totalBiaya : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_res">
+          <mxGeometry y="30" width="380" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_res_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="cls_res">
+          <mxGeometry y="144" width="380" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_res_op" value="+ getPenyewa() : Penyewa&lt;br&gt;+ getLapangan() : Lapangan&lt;br&gt;+ getSlot() : SlotWaktu&lt;br&gt;+ getStatus() : StatusReservasi&lt;br&gt;+ getTotalBiaya() : int&lt;br&gt;+ bayar(metode : Pembayaran) : void&lt;br&gt;+ batalkan() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_res">
+          <mxGeometry y="152" width="380" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Relasi 1: Asosiasi DIP (ReservasiService -> Repository<T, ID>) -->
+        <mxCell id="rel_dip" value="&lt;i&gt;asosiasi (DIP)&lt;/i&gt;" style="endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;spacingBottom=4;" edge="1" parent="1" source="cls_service" target="cls_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_dip_mult" value="1" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_dip">
+          <mxGeometry x="0.88" y="-10" relative="1" as="geometry">
+            <mxPoint x="-4" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_dip_role" value="- repo" style="edgeLabel;html=1;align=right;verticalAlign=top;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_dip">
+          <mxGeometry x="0.88" y="10" relative="1" as="geometry">
+            <mxPoint x="-4" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Relasi 2: Dependensi ke Pembayaran -->
+        <mxCell id="rel_dep_bayar" value="&lt;i&gt;dependensi&lt;/i&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;strokeColor=#000000;exitX=0.17;exitY=1;exitDx=0;exitDy=0;entryX=0.49;entryY=0;entryDx=0;entryDy=0;align=left;spacingLeft=6;" edge="1" parent="1" source="cls_service" target="cls_pembayaran">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Relasi 3: Dependensi <<throws>> ke JadwalBentrokException -->
+        <mxCell id="rel_dep_exc1" value="&lt;i&gt;&amp;lt;&amp;lt;throws&amp;gt;&amp;gt;&lt;/i&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;strokeColor=#000000;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.36;entryY=0;entryDx=0;entryDy=0;align=left;spacingLeft=6;" edge="1" parent="1" source="cls_service" target="cls_exc_bentrok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Relasi 4: Dependensi <<throws>> ke PembayaranGagalException -->
+        <mxCell id="rel_dep_exc2" value="&lt;i&gt;&amp;lt;&amp;lt;throws&amp;gt;&amp;gt;&lt;/i&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;exitX=0.38;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_service" target="cls_exc_bayar">
+          <mxGeometry x="-0.45" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="281" y="503" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Relasi 5: Dependensi ke Reservasi -->
+        <mxCell id="rel_dep_res" value="&lt;i&gt;dependensi&lt;/i&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;exitX=0.95;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_service" target="cls_res">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="657" y="240" />
+              <mxPoint x="785" y="240" />
+              <mxPoint x="785" y="386" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Relasi 6: Dependensi Repository -> Reservasi -->
+        <mxCell id="rel_repo_res" value="&lt;i&gt;dependensi&lt;/i&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;align=left;spacingLeft=6;" edge="1" parent="1" source="cls_repo" target="cls_res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="24.7.17">
+  <diagram id="silapang-v4-repository" name="Generic Repository V4">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Interface Generic: Repository<T, ID> -->
+        <mxCell id="repo_interface" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Repository&amp;lt;T, ID&amp;gt;&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="240" y="30" width="320" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_interface_attr" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="repo_interface">
+          <mxGeometry y="44" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_interface_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="repo_interface">
+          <mxGeometry y="64" width="320" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_interface_op" value="+ simpan(entitas : T) : void&lt;br&gt;+ cari(id : ID) : Optional&amp;lt;T&amp;gt;&lt;br&gt;+ ambilSemua() : List&amp;lt;T&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="repo_interface">
+          <mxGeometry y="72" width="320" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- Kelas Implementasi: InMemoryRepository<T, ID> -->
+        <mxCell id="repo_inmemory" value="InMemoryRepository&amp;lt;T, ID&amp;gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="180" y="240" width="440" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_inmemory_attr" value="- data : Map&amp;lt;ID, T&amp;gt;&lt;br&gt;- pengambilId : Function&amp;lt;T, ID&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="repo_inmemory">
+          <mxGeometry y="30" width="440" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_inmemory_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="repo_inmemory">
+          <mxGeometry y="74" width="440" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_inmemory_op" value="+ InMemoryRepository(pengambilId : Function&amp;lt;T, ID&amp;gt;)&lt;br&gt;+ simpan(entitas : T) : void&lt;br&gt;+ cari(id : ID) : Optional&amp;lt;T&amp;gt;&lt;br&gt;+ ambilSemua() : List&amp;lt;T&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="repo_inmemory">
+          <mxGeometry y="82" width="440" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Relasi Realisasi (implements) -->
+        <mxCell id="rel_realisasi" value="" style="endArrow=block;endSize=12;endFill=0;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="repo_inmemory" target="repo_interface">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

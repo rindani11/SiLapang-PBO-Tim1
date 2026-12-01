@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="24.7.17">
+  <diagram id="silapang-v4-model-komposisi" name="Komposisi Reservasi dan SlotWaktu V4">
+    <mxGraphModel dx="1300" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="450" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Kelas Induk Komposisi: Reservasi -->
+        <mxCell id="cls_reservasi" value="Reservasi" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="630" height="324" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_reservasi_attr" value="- kode : String&lt;br&gt;- penyewa : Penyewa&lt;br&gt;- lapangan : Lapangan&lt;br&gt;- slot : SlotWaktu&lt;br&gt;- status : StatusReservasi&lt;br&gt;- totalBiaya : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_reservasi">
+          <mxGeometry y="30" width="630" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_reservasi_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="cls_reservasi">
+          <mxGeometry y="152" width="630" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_reservasi_op" value="+ Reservasi(kode : String, penyewa : Penyewa, lapangan : Lapangan, tgl : LocalDate, jamMulai : int, durasi : int)&lt;br&gt;+ getPenyewa() : Penyewa&lt;br&gt;+ getLapangan() : Lapangan&lt;br&gt;+ getSlot() : SlotWaktu&lt;br&gt;+ getStatus() : StatusReservasi&lt;br&gt;+ getTotalBiaya() : int&lt;br&gt;+ bayar(metode : Pembayaran) : void&lt;br&gt;+ batalkan() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_reservasi">
+          <mxGeometry y="160" width="630" height="164" as="geometry" />
+        </mxCell>
+
+        <!-- Kelas Bagian Komposisi: SlotWaktu -->
+        <mxCell id="cls_slot" value="SlotWaktu" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="780" y="40" width="430" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_slot_attr" value="- tanggal : LocalDate&lt;br&gt;- jamMulai : int&lt;br&gt;- durasiJam : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_slot">
+          <mxGeometry y="30" width="430" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_slot_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="cls_slot">
+          <mxGeometry y="98" width="430" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_slot_op" value="+ SlotWaktu(tanggal : LocalDate, jamMulai : int, durasiJam : int)&lt;br&gt;+ getTanggal() : LocalDate&lt;br&gt;+ getJamMulai() : int&lt;br&gt;+ getDurasiJam() : int&lt;br&gt;+ jamSelesai() : int&lt;br&gt;+ bentrokDengan(lain : SlotWaktu) : boolean&lt;br&gt;+ equals(o : Object) : boolean&lt;br&gt;+ hashCode() : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="cls_slot">
+          <mxGeometry y="106" width="430" height="164" as="geometry" />
+        </mxCell>
+
+        <!-- Relasi Komposisi (Diamond Hitam di Reservasi) -->
+        <mxCell id="rel_komposisi" value="&lt;i&gt;komposisi&lt;/i&gt;" style="startArrow=diamond;startFill=1;startSize=14;endArrow=none;html=1;rounded=0;strokeColor=#000000;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.54;entryDx=0;entryDy=0;verticalAlign=top;spacingTop=6;" edge="1" parent="1" source="cls_reservasi" target="cls_slot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_left" value="1" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_komposisi">
+          <mxGeometry x="-0.85" y="-12" relative="1" as="geometry">
+            <mxPoint x="6" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mult_right" value="1" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];" vertex="1" connectable="0" parent="rel_komposisi">
+          <mxGeometry x="0.85" y="-12" relative="1" as="geometry">
+            <mxPoint x="-4" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
